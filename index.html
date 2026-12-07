@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Youssef | Medical Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#101c32;
+  --green:#147d68;
+  --gold:#c9a66b;
+  --bg:#f5f7fa;
+  --muted:#8190a5;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--navy);
+ font-family:Inter,Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:var(--navy);color:white;
+ padding:28px 18px;flex-shrink:0;
+ display:flex;flex-direction:column;
+}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ background:linear-gradient(135deg,#1b9478,#0d594f);
+ display:grid;place-items:center;font-size:22px;
+}
+.brand h2{font-size:14px;line-height:1.5;margin:0}
+.brand small{color:#aab9ca;font-size:10px}
+.nav-title{
+ color:#8190a5;font-size:10px;letter-spacing:1.5px;
+ margin:15px 12px;
+}
+.nav{
+ display:flex;gap:13px;align-items:center;
+ padding:13px 14px;border-radius:10px;
+ color:#bdc8d6;text-decoration:none;
+ font-size:13px;margin:3px 0;
+ cursor:pointer;
+}
+.nav.active,.nav:hover{background:#233750;color:white}
+.nav.active{border-left:3px solid #4bc1a0}
+.nav-icon{width:19px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.profile{
+ display:flex;gap:11px;align-items:center;
+ padding-top:20px;border-top:1px solid #334259;
+}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ background:#d5b77e;color:#14243b;
+ display:grid;place-items:center;font-weight:800;
+}
+.profile strong{font-size:12px}
+.profile small{display:block;color:#9eafc2;font-size:10px;margin-top:4px}
+.main{flex:1;min-width:0}
+.topbar{
+ height:75px;background:white;border-bottom:1px solid #e8edf2;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 38px;
+}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:15px}
+.top-actions button{
+ background:#f1f5f8;border:0;padding:10px 13px;
+ border-radius:9px;color:var(--navy);
+}
+.content{max-width:1200px;margin:auto;padding:35px 38px}
+.welcome{
+ background:linear-gradient(115deg,#11233c,#175c52);
+ color:white;border-radius:19px;padding:32px;
+ position:relative;overflow:hidden;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.welcome:after{
+ content:"✚";position:absolute;right:8%;top:-60px;
+ font-size:220px;color:#ffffff0a;
+}
+.welcome small{color:#b8d9d1;font-size:11px;letter-spacing:2px}
+.welcome h1{font-size:27px;margin:13px 0 9px}
+.welcome p{color:#d1e0e0;font-size:13px;line-height:1.7}
+.gold-btn{
+ background:var(--gold);color:#152238;border:0;
+ border-radius:8px;padding:12px 19px;font-weight:700;
+ margin-top:12px;font-size:12px;
+}
+.welcome-mark{
+ font-size:65px;color:#e0c58e;z-index:1;
+ margin-right:35px;
+}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:32px 0 17px;
+}
+.section-head h2{font-size:17px;margin:0}
+.section-head small{color:var(--muted);font-size:11px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.stat,.panel,.course{
+ background:white;border:1px solid #edf0f4;
+ border-radius:14px;padding:20px;
+}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stat-icon{
+ width:34px;height:34px;border-radius:10px;
+ background:#e8f4f0;display:grid;place-items:center;
+ color:var(--green);font-size:17px;
+}
+.stat h3{font-size:25px;margin:17px 0 5px}
+.stat p{font-size:10px;color:var(--muted);margin:0}
+.courses{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:17px;
+}
+.course{padding:0;overflow:hidden}
+.course-banner{
+ height:115px;padding:19px;color:white;
+ background:linear-gradient(120deg,#15344b,#1b7565);
+ display:flex;justify-content:space-between;align-items:center;
+}
+.course:nth-child(2) .course-banner{
+ background:linear-gradient(120deg,#343c58,#697b92);
+}
+.course-banner span{font-size:34px}
+.course-banner small{font-size:10px;letter-spacing:1px}
+.course-body{padding:19px}
+.course-body h3{font-size:15px;margin:0 0 8px}
+.course-body p{font-size:11px;color:var(--muted);line-height:1.6}
+.progress{
+ height:5px;background:#edf1f4;border-radius:9px;margin:17px 0 10px;
+}
+.progress span{display:block;height:100%;width:0%;background:var(--green);border-radius:9px}
+.course-footer{display:flex;justify-content:space-between;align-items:center}
+.course-footer small{color:var(--muted);font-size:10px}
+.course-footer button{
+ background:#edf6f3;color:#147d68;border:0;
+ padding:9px 13px;border-radius:7px;font-size:11px;font-weight:700;
+}
+.lower{
+ display:grid;grid-template-columns:1.3fr 1fr;gap:17px;
+ margin-top:20px;
+}
+.panel h3{font-size:14px;margin:0 0 18px}
+.activity{
+ display:flex;gap:12px;align-items:center;
+ padding:12px 0;border-bottom:1px solid #f0f2f5;
+}
+.activity:last-child{border:0}
+.activity-icon{
+ width:35px;height:35px;border-radius:10px;
+ background:#f0f5f7;display:grid;place-items:center;
+}
+.activity strong{font-size:11px}
+.activity small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.notice{
+ background:#f8f5ed;border-radius:11px;padding:16px;
+ color:#665638;font-size:11px;line-height:1.8;
+}
+footer{text-align:center;color:#a0aaba;font-size:10px;padding:28px}
+.mobile-menu{display:none}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ background:#14243b;color:white;padding:13px 20px;
+ border-radius:9px;font-size:12px;display:none;z-index:10;
+}
+@media(max-width:800px){
+ .sidebar{display:none;position:fixed;z-index:5;inset:0 auto 0 0}
+ .sidebar.open{display:flex}
+ .mobile-menu{display:inline-block!important}
+ .topbar{padding:0 17px}
+ .content{padding:22px 15px}
+ .welcome{padding:24px 19px}
+ .welcome h1{font-size:21px}
+ .welcome-mark{font-size:42px;margin-right:0}
+ .stats{grid-template-columns:1fr}
+ .courses{grid-template-columns:1fr}
+ .lower{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">✚</div>
+  <div>
+   <h2>DR YOUSSEF</h2>
+   <small>MEDICAL ACADEMY</small>
+  </div>
+ </div>
+
+ <div class="nav-title">MAIN MENU</div>
+ <a class="nav active" data-page="Dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+ <a class="nav" data-page="My Courses"><span class="nav-icon">▣</span> My Courses</a>
+ <a class="nav" data-page="Question Bank"><span class="nav-icon">▤</span> Question Bank</a>
+ <a class="nav" data-page="Examinations"><span class="nav-icon">✎</span> Examinations</a>
+ <a class="nav" data-page="My Progress"><span class="nav-icon">▥</span> My Progress</a>
+
+ <div class="nav-title">ACCOUNT</div>
+ <a class="nav" data-page="My Profile"><span class="nav-icon">◉</span> My Profile</a>
+ <a class="nav" data-page="Support"><span class="nav-icon">◇</span> Support</a>
+
+ <div class="sidebar-bottom">
+  <div class="profile">
+   <div class="avatar">Y</div>
+   <div><strong>Student Account</strong><small>Medical Student</small></div>
+  </div>
+ </div>
+</aside>
+
+<div class="main">
+ <header class="topbar">
+  <div class="top-actions">
+   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+   <span class="breadcrumb">Academy / <b id="pageName">Dashboard</b></span>
+  </div>
+  <div class="top-actions">
+   <button onclick="notify('Notifications will be available soon')">♧</button>
+   <button onclick="notify('Language settings coming soon')">EN</button>
+  </div>
+ </header>
+
+ <main class="content">
+  <section class="welcome">
+   <div>
+    <small>WELCOME TO YOUR ACADEMIC SPACE</small>
+    <h1>Learn. Practice. Excel.</h1>
+    <p>Your journey toward clinical excellence starts here.<br>
+    Build your knowledge. Test your skills. Become exceptional.</p>
+    <button class="gold-btn" onclick="goTo('Question Bank')">Explore Question Bank →</button>
+   </div>
+   <div class="welcome-mark">✚</div>
+  </section>
+
+  <div class="section-head">
+   <h2>Academic Overview</h2>
+   <small>Your learning dashboard</small>
+  </div>
+
+  <section class="stats">
+   <div class="stat">
+    <div class="stat-top"><span>Available Courses</span><div class="stat-icon">▣</div></div>
+    <h3>01</h3><p>Medical learning programs</p>
+   </div>
+   <div class="stat">
+    <div class="stat-top"><span>Question Bank</span><div class="stat-icon">▤</div></div>
+    <h3>MCQ</h3><p>Practice and test your knowledge</p>
+   </div>
+   <div class="stat">
+    <div class="stat-top"><span>Learning Progress</span><div class="stat-icon">↗</div></div>
+    <h3>--</h3><p>Your progress will appear here</p>
+   </div>
+  </section>
+
+  <div class="section-head">
+   <h2>Your Learning Programs</h2>
+   <small>Explore your courses</small>
+  </div>
+
+  <section class="courses">
+   <article class="course">
+    <div class="course-banner">
+     <div><small>MEDICAL EDUCATION</small><h2>GIT SURGERY</h2></div>
+     <span>⚕</span>
+    </div>
+    <div class="course-body">
+     <h3>Gastrointestinal Surgery</h3>
+     <p>Comprehensive surgical learning, clinical concepts and examination practice.</p>
+     <div class="progress"><span></span></div>
+     <div class="course-footer">
+      <small>Course progress: Not started</small>
+      <button onclick="goTo('Question Bank')">Enter Course →</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="course">
+    <div class="course-banner">
+     <div><small>EXAM PREPARATION</small><h2>MCQ CENTER</h2></div>
+     <span>✎</span>
+    </div>
+    <div class="course-body">
+     <h3>Question Bank & Exams</h3>
+     <p>Test your understanding through organized questions and clinical scenarios.</p>
+     <div class="progress"><span></span></div>
+     <div class="course-footer">
+      <small>Practice center</small>
+      <button onclick="goTo('Examinations')">Start Practice →</button>
+     </div>
+    </div>
+   </article>
+  </section>
+
+  <section class="lower">
+   <div class="panel">
+    <h3>Recent Academic Activity</h3>
+    <div class="activity">
+     <div class="activity-icon">📚</div>
+     <div><strong>Learning Programs</strong><small>Your courses will appear here</small></div>
+    </div>
+    <div class="activity">
+     <div class="activity-icon">✎</div>
+     <div><strong>Examination History</strong><small>Your completed exams will appear here</small></div>
+    </div>
+    <div class="activity">
+     <div class="activity-icon">↗</div>
+     <div><strong>Performance Tracking</strong><small>Your academic performance will be tracked here</small></div>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Academy Announcement</h3>
+    <div class="notice">
+     <strong>Welcome to Dr Youssef Medical Academy.</strong><br>
+     A dedicated learning environment designed to support your medical education through understanding, practice and continuous improvement.
+    </div>
+   </div>
+  </section>
+  <footer>© 2026 Dr Youssef Medical Academy · Excellence Through Knowledge</footer>
+ </main>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function notify(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;
+ t.style.display='block';
+ setTimeout(()=>t.style.display='none',2500);
+}
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('open');
+}
+function goTo(page){
+ document.getElementById('pageName').textContent=page;
+ notify(page+' section will be connected soon');
+}
+document.querySelectorAll('.nav').forEach(item=>{
+ item.addEventListener('click',()=>{
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  item.classList.add('active');
+  goTo(item.dataset.page);
+  document.getElementById('sidebar').classList.remove('open');
+ });
+});
+</script>
+</body>
+</html>
