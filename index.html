@@ -366,5 +366,21 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+  <script>
+async function testSupabaseConnection() {
+  const { data, error } = await supabaseClient
+    .from('courses')
+    .select('id, title')
+    .limit(5);
+
+  if (error) {
+    alert('Connection error: ' + error.message);
+  } else {
+    alert('Connected successfully! Courses found: ' + data.length);
+  }
+}
+
+testSupabaseConnection();
+</script>
 </body>
 </html>
