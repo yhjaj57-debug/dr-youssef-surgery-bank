@@ -457,7 +457,9 @@ function showQuestionBank(){
    html+='<label style="display:block;margin:9px 0"><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(65+j)+'. '+op+'</label>';
   });
   html+='</div></article>';
-  html+='<button type="button" onclick="gradeQuiz()">Submit Answers</button> <button type="button" onclick="goTo(\'GIT SURGERY\')">Back to Course</button></form><p id="quizResult" style="font-weight:bold;margin-top:18px"></p>';
+ });
+ html+='<button type="button" onclick="gradeQuiz()">Submit Answers</button> <button type="button" onclick="goTo(\'GIT SURGERY\')">Back to Course</button></form><p id="quizResult" style="font-weight:bold;margin-top:18px"></p>';
+ content.innerHTML=html;
  window.currentQuestions=questions;
 }
 
