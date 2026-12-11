@@ -420,7 +420,7 @@ function showQuestionBank(){
  ["The portosystemic anastomosis in esophageal varices is between:",["SMV and IMV","Left gastric and azygos systems","Splenic and renal veins","Portal and hepatic veins"],1],
  ["A patient with chronic liver disease has hematemesis and dilated lower esophageal veins. Diagnosis?",["Mallory-Weiss tear","Esophageal varices","Achalasia","Esophageal carcinoma"],1],
  ["Boerhaave syndrome refers to:",["Esophageal stricture","Spontaneous esophageal rupture","Failure of LES relaxation","Esophageal varices"],1],
- ["Boerhaave syndrome is classically precipitated by:",["Constipation","Forceful vomiting","Chronic diarrhea","Dyspepsia"],1]
+ ["Boerhaave syndrome is classically precipitated by:",["Constipation","Forceful vomiting","Chronic diarrhea","Dyspepsia"],1],
  
    ["The underlying mechanism of Boerhaave syndrome is:",["Reduced portal pressure","Increased intraesophageal pressure","Reduced gastric acid","Increased resting LES tone"],1],
  ["Severe chest pain after repeated forceful vomiting suggests:",["GERD","Boerhaave syndrome","Achalasia","Gastric ulcer"],1],
@@ -457,9 +457,7 @@ function showQuestionBank(){
    html+='<label style="display:block;margin:9px 0"><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(65+j)+'. '+op+'</label>';
   });
   html+='</div></article>';
- });
- html+='<button type="button" onclick="gradeQuiz()">Submit Answers</button> <button type="button" onclick="goTo(\\'GIT SURGERY\\')">Back to Course</button></form><p id="quizResult" style="font-weight:bold;margin-top:18px"></p>';
- content.innerHTML=html;
+  html+='<button type="button" onclick="gradeQuiz()">Submit Answers</button> <button type="button" onclick="goTo(\'GIT SURGERY\')">Back to Course</button></form><p id="quizResult" style="font-weight:bold;margin-top:18px"></p>';
  window.currentQuestions=questions;
 }
 
