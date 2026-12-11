@@ -552,16 +552,7 @@ async function verifyAndEnter(user) {
   }
 
   if (!["admin", "student"].includes(profile.role)) {
-    await supabaseClient.auth.signOut();
-    if (message) message.textContent = "صلاحية الحساب غير معتمدة.";
-    return;
-  }
-
-  document.getElementById("academyAuthGate").remove();
-
-  const badge = document.createElement("button");
-  badge.textContent =
-    (profile.full_name || "User") + " | " +
+.full_name || "User") + " | " +
     profile.role.toUpperCase() + " | Logout";
 
   badge.style.cssText =
