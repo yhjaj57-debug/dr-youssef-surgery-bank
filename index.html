@@ -498,73 +498,7 @@ const supabaseClient = window.supabase.createClient(
   
 <script>
 const authGateHTML = `
-<div id="academyAuthGate" style="
-position:fixed;inset:0;z-index:99999;
-background:#101c32;display:flex;align-items:center;
-justify-content:center;padding:20px;font-family:Arial">
-  <div style="
-  background:white;padding:30px;border-radius:18px;
-  width:100%;max-width:390px;text-align:center">
-    <h2 style="color:#101c32;margin-top:0">
-      DR YOUSSEF
-    </h2>
-    <p style="color:#147d68;font-weight:bold">
-      MEDICAL ACADEMY
-    </p>
-    <h3>تسجيل الدخول</h3>
-    <form id="academyLoginForm">
-      <input id="academyEmail" type="email"
-      placeholder="Email" required
-      styborder:1px solid #ddd;border-radius:8px">
 
-      <button id="academyLoginButton" type="submit"
-      style="width:100%;padding:14px;margin-top:12px;
-      background:#147d68;color:white;border:0;
-      border-radius:8px;font-weight:bold">
-        Login
-      </button>
-    </form>
-    <p id="academyLoginMessage"
-    style="color:#c0392b;font-size:13px"></p>
-  </div>
-</div>
-`;
-
-document.body.insertAdjacentHTML("beforeend", authGateHTML);
-
-async function verifyAndEnter(user) {
-  const message = document.getElementById("academyLoginMessage");
-
-  const { data: profile, error } = await supabaseClient
-    .from("profiles")
-    .select("full_name, role")
-    .eq("id", user.id)
-    .single();
-
-  if (error || !profile) {
-    await supabaseClient.auth.signOut();
-    if (message) {
-      message.textContent =
-        "تعذر التحقق من صلاحية الحساب: " +
-        (error?.message || "Profile not found");
-    }
-    return;
-  }
-
-  if (!["admin", "student"].includes(profile.role)) {
-.full_name || "User") + " | " +
-    profile.role.toUpperCase() + " | Logout";
-
-  badge.style.cssText =
-    "position:fixed;top:85px;right:15px;z-index:9999;" +
-    "padding:10px;background:#147d68;color:white;" +
-    "border:0;border-radius:8px;font-size:11px";
-
-  badge.onclick = async () => {
-    await supabaseClient.auth.signOut();
-    location.reload();
-
-<script>
 const authGateHTML = `
 <div id="academyAuthGate" style="
   position:fixed; inset:0; z-index:999999;
