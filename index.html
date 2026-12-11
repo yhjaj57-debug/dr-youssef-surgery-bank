@@ -279,7 +279,7 @@ footer{text-align:center;color:#a0aaba;font-size:10px;padding:28px}
      <div class="progress"><span></span></div>
      <div class="course-footer">
       <small>Course progress: Not started</small>
-      <button onclick="goTo('Question Bank')">Enter Course →</button>
+      <button onclick="goTo('GIT SURGERY')">Enter Course →</button>
      </div>
     </div>
    </article>
@@ -343,9 +343,57 @@ function toggleMenu(){
  document.getElementById('sidebar').classList.toggle('open');
 }
 function goTo(page){
- document.getElementById('pageName').textContent=page;
- notify(page+' section will be connected soon');
+ const content = document.querySelector('.content');
+ document.getElementById('pageName').textContent = page;
+
+ if(page === 'GIT SURGERY'){
+  content.innerHTML = `
+   <div class="section-head">
+    <h2>Gastrointestinal Surgery</h2>
+    <small>Your learning journey</small>
+   </div>
+
+   <section class="courses">
+    <article class="course">
+     <div class="course-body">
+      <h3>01. Esophagus</h3>
+      <p>Anatomy, swallowing, motility and clinical conditions.</p>
+      <button onclick="notify('Lessons will be added soon')">Open Module →</button>
+     </div>
+    </article>
+
+    <article class="course">
+     <div class="course-body">
+      <h3>02. Stomach</h3>
+      <p>Clinical concepts and surgical topics.</p>
+      <button onclick="notify('Lessons will be added soon')">Open Module →</button>
+     </div>
+    </article>
+
+    <article class="course">
+     <div class="course-body">
+      <h3>03. Intestine & Colon</h3>
+      <p>Core topics in gastrointestinal surgery.</p>
+      <button onclick="notify('Lessons will be added soon')">Open Module →</button>
+     </div>
+    </article>
+
+    <article class="course">
+     <div class="course-body">
+      <h3>04. Clinical Question Bank</h3>
+      <p>Practice clinical cases and examination questions.</p>
+      <button onclick="notify('Question bank will be added soon')">Start Practice →</button>
+     </div>
+    </article>
+   </section>
+
+   <button onclick="location.reload()">← Back to Dashboard</button>
+  `;
+ } else {
+  notify(page + ' section will be connected soon');
+ }
 }
+
 document.querySelectorAll('.nav').forEach(item=>{
  item.addEventListener('click',()=>{
   document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
