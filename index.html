@@ -386,13 +386,7 @@ justify-content:center;padding:20px;font-family:Arial">
     <form id="academyLoginForm">
       <input id="academyEmail" type="email"
       placeholder="Email" required
-      style="width:100%;padding:13px;margin:8px 0;
-      border:1px solid #ddd;border-radius:8px">
-
-      <input id="academyPassword" type="password"
-      placeholder="Password" required
-      style="width:100%;padding:13px;margin:8px 0;
-      border:1px solid #ddd;border-radius:8px">
+      styborder:1px solid #ddd;border-radius:8px">
 
       <button id="academyLoginButton" type="submit"
       style="width:100%;padding:14px;margin-top:12px;
@@ -449,112 +443,94 @@ async function verifyAndEnter(user) {
   badge.onclick = async () => {
     await supabaseClient.auth.signOut();
     location.reload();
-  };
 
-  document.body.appendChild(badge);
+<script>
+const authGateHTML = `
+<div id="academyAuthGate" style="
+  position:fixed; inset:0; z-index:999999;
+  background:#101827; display:flex;
+  align-items:center; justify-content:center;
+  padding:20px; font-family:Arial,sans-serif;">
+  <form id="academyLoginForm" style="
+    width:100%; max-width:380px; background:#fff;
+    padding:28px; border-radius:16px; box-sizing:border-box;">
+    <h2 style="text-align:center;color:#172554;">Dr Youssef Academy</h2>
+    <p style="text-align:center;color:#64748b;">Login to continue</p>
+    <input id="academyEmail" type="email" placeholder="Email"
+      required style="width:100%;padding:13px;margin:10px 0;box-sizing:border-box;">
+    <input id="academyPassword" type="password" placeholder="Password"
+      required style="width:100%;padding:13px;margin:10px 0;box-sizing:border-box;">
+    <button id="academyLoginButton" type="submit"
+      style="width:100%;padding:14px;background:#1d4ed8;color:white;border:0;border-radius:8px;font-weight:bold;">
+      Login
+    </button>
+    <p id="academyLoginError" style="color:#dc2626;text-align:center;"></p>
+  </form>
+</div>
+`;
+
+document.body.insertAdjacentHTML("beforeend", authGateHTML);
+
+async function verifyAndEnter(user) {
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !profile || !["admin", "student"].includes(profile.role)) {
+    document.getElementById("academyLoginError").textContent =
+      "Account not authorized. Contact the administrator.";
+    await supabaseClient.auth.signOut();
+    return;
+  }
+
+  document.getElementById("academyAuthGate")?.remove();
+
+  if (!document.getElementById("academyLogoutButton")) {
+    const logoutButton = document.createElement("button");
+    logoutButton.id = "academyLogoutButton";
+    logoutButton.textContent = "Logout";
+    logoutButton.style.cssText =
+      "position:fixed;top:12px;right:12px;z-index:99999;padding:9px 14px;border:0;border-radius:8px;background:#dc2626;color:white;";
+    logoutButton.onclick = async () => {
+      await supabaseClient.auth.signOut();
+      location.reload();
+    };
+    document.body.appendChild(logoutButton);
+  }
 }
 
-document.getElementById("academyLoginForm")
-.addEventListener("submit", async function(event) {
+document.getElementById("academyLoginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const button = document.getElementById("academyLoginButton");
-  const message = document.getElementById("academyLoginMessage");
+  const errorBox = document.getElementById("academyLoginError");
 
   button.disabled = true;
-  button.textContent = "جاري تسجيل الدخول...";
-  message.textContent = "";
+  button.textContent = "Please wait...";
+  errorBox.textContent = "";
 
-  const email = document.getElementById("academyEmail").value.trim();
-  const password = document.getElementById("academyPassword").value;
+  try {
+    const email = document.getElementById("academyEmail").value.trim();
+    const password = document.getElementById("academyPassword").value;
 
-  const { data, error } = await supabaseClient.auth
-    .signInWithPassword({ email, password });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (error) {
-    message.textContent = "Login error: " + error.message;
-    button.disabled = false;
-    button.textContent = "Login";
-    return;
+    if (error) throw error;
+
+    await verifyAndEnter(data.user);
+  } catch (error) {
+    errorBox.textContent = error.message || "Login failed";
+  } finally {
+    if (document.getElementById("academyLoginButton")) {
+      button.disabled = false;
+      button.textContent = "Login";
+    }
   }
-
-  await verifyAndEnter(data.user);
-
-  =
-      "تعذر التحقق من الحساب: " +
-      (error?.message || "Profile not found");
-
-    return;
-  }
-
-  if (!["admin", "student"].includes(profile.role)) {
-    await supabaseClient.auth.signOut();
-    message.textContent = "صلاحية الحساب غير معتمدة.";
-    return;
-  }
-
-  document.getElementById("academyAuthGate").remove();
-
-  const badge = document.createElement("button");
-
-  badge.textContent =
-    (profile.full_name || "User") + " | " +
-    profile.role.toUpperCase() + " | Logout";
-
-  badge.style.cssText =
-    "position:fixed;top:85px;right:15px;z-index:9999;" +
-    "padding:10px;background:#147d68;color:white;" +
-    "border:0;border-radius:8px;font-size:11px";
-
-  badge.onclick = async () => {
-    await supabaseClient.auth.signOut();
-    location.reload();
-  };
-
-  document.body.appendChild(badge);
-}
-
-document.getElementById("academyLoginForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const button = document.getElementById("academyLoginButton");
-  const message = document.getElementById("academyLoginMessage");
-
-  button.disabled = true;
-  button.textContent = "جاري تسجيل الدخول...";
-  message.textContent = "";
-
-  const email = document.getElementById("academyEmail").value.trim();
-  const password = document.getElementById("academyPassword").value;
-
-  const { data, error } = await supabaseClient.auth
-    .signInWithPassword({ email, password });
-
-  if (error) {
-    message.textContent = "Login error: " + error.message;
-    button.disabled = false;
-    button.textContent = "Login";
-    return;
-  }
-
-  await verifyAndEnter(data.user);
-
-  button.disabled = false;
-  button.textContent = "Login";
-});
-
-(async function checkExistingSession() {
-
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (!error && data.session) {
-    await verifyAndEnter(data.session.user);
-  }
-
-})();.disabled = false;
-  button.textContent = "Login";
 });
 
 (async function checkExistingSession() {
