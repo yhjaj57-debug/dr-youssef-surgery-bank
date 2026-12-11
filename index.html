@@ -382,7 +382,7 @@ function goTo(page){
      <div class="course-body">
       <h3>04. Clinical Question Bank</h3>
       <p>Practice clinical cases and examination questions.</p>
-      <button onclick="notify('Question bank will be added soon')">Start Practice →</button>
+      <button onclick="showQuestionBank()">Start Practice →</button>
      </div>
     </article>
    </section>
@@ -394,7 +394,88 @@ function goTo(page){
  }
 }
 
-document.querySelectorAll('.nav').forEach(item=>{
+function showQuestionBank(){
+ const questions = [
+ ["The esophagus begins at which vertebral level?",["C4","C6","T1","T4"],1],
+ ["The approximate length of the esophagus is:",["10 cm","15 cm","25 cm","40 cm"],2],
+ ["The thoracic part extends from:",["C6 to thoracic inlet","Thoracic inlet to diaphragm","Diaphragm to stomach","Pharynx to C6"],1],
+ ["The esophagus passes through the diaphragm at:",["T8","T10","T12","L1"],1],
+ ["The abdominal esophagus is approximately:",["1 cm","2–3 cm","5 cm","10 cm"],1],
+ ["Which structure lies anterior to the thoracic esophagus?",["Vertebral column","Thoracic duct","Trachea","Aorta"],2],
+ ["Which structure is related posteriorly to the esophagus?",["Trachea","Vertebral column","Left atrium","Left main bronchus"],1],
+ ["The left lateral relation includes the:",["Azygos vein","Aortic arch","IVC","Right atrium"],1],
+ ["The right lateral relation includes the:",["Azygos vein","Aortic arch","Left atrium","Thoracic duct"],0],
+ ["The esophageal mucosa is lined by:",["Simple columnar","Stratified squamous","Transitional","Pseudostratified ciliated"],1],
+ ["The main function of esophageal stratified squamous epithelium is:",["Enzyme secretion","Absorption","Protection against friction","Hormone secretion"],2],
+ ["Esophageal glands are mainly located in the:",["Mucosa","Submucosa","Muscularis propria","Serosa"],1],
+ ["The upper one-third of the esophagus contains:",["Smooth muscle only","Skeletal muscle only","Mixed muscle","Cardiac muscle"],1],
+ ["The middle one-third contains:",["Skeletal only","Smooth only","Mixed skeletal and smooth","Cardiac"],2],
+ ["The lower one-third contains:",["Skeletal muscle","Smooth muscle","Mixed muscle","Cardiac muscle"],1],
+ ["The main arterial supply of the cervical esophagus is the:",["Left gastric","Inferior thyroid","Splenic","SMA"],1],
+ ["The thoracic esophagus receives arterial supply mainly from:",["Branches of aorta","Inferior thyroid","Left gastric","Renal artery"],0],
+ ["The abdominal esophagus is supplied mainly by the:",["Right gastric","Left gastric","Splenic","SMA"],1],
+ ["Venous drainage of the thoracic esophagus is mainly through:",["Portal vein","Azygos and hemiazygos","Splenic vein","Renal veins"],1],
+ ["The left gastric vein drains into the:",["IVC","Portal vein","Azygos vein","SVC"],1],
+ ["Esophageal varices are most commonly associated with:",["Systemic hypertension","Portal hypertension","Pulmonary hypertension","Renal failure"],1],
+ ["The portosystemic anastomosis in esophageal varices is between:",["SMV and IMV","Left gastric and azygos systems","Splenic and renal veins","Portal and hepatic veins"],1],
+ ["A patient with chronic liver disease has hematemesis and dilated lower esophageal veins. Diagnosis?",["Mallory-Weiss tear","Esophageal varices","Achalasia","Esophageal carcinoma"],1],
+ ["Boerhaave syndrome refers to:",["Esophageal stricture","Spontaneous esophageal rupture","Failure of LES relaxation","Esophageal varices"],1],
+ ["Boerhaave syndrome is classically precipitated by:",["Constipation","Forceful vomiting","Chronic diarrhea","Dyspepsia"],1]
+ 
+   ["The underlying mechanism of Boerhaave syndrome is:",["Reduced portal pressure","Increased intraesophageal pressure","Reduced gastric acid","Increased resting LES tone"],1],
+ ["Severe chest pain after repeated forceful vomiting suggests:",["GERD","Boerhaave syndrome","Achalasia","Gastric ulcer"],1],
+ ["Bleeding esophageal varices result from:",["Increased systemic pressure only","Portosystemic collateral formation","Reduced arterial supply","Muscle hypertrophy"],1],
+ ["Deglutition means:",["Mastication","Swallowing","Digestion","Gastric emptying"],1],
+ ["Swallowing consists of how many phases?",["One","Two","Three","Four"],2],
+ ["Which phase of swallowing is voluntary?",["Oral","Pharyngeal","Esophageal","All phases"],0],
+ ["During the oral phase, the bolus is pushed toward the oropharynx by the:",["Soft palate","Tongue","Epiglottis","UES"],1],
+ ["The pharyngeal phase is:",["Voluntary","Involuntary","Only conscious","Not part of deglutition"],1],
+ ["During the pharyngeal phase, the soft palate:",["Descends","Elevates","Contracts the LES","Relaxes the stomach"],1],
+ ["During swallowing, the larynx:",["Descends","Rises","Remains stationary","Rotates anteriorly"],1],
+ ["The upper esophageal sphincter during swallowing:",["Contracts","Relaxes","Remains closed","Becomes permanently incompetent"],1],
+ ["Failure of coordination during the pharyngeal phase may lead to:",["Aspiration","Portal hypertension","Gastric ulcer","Hematemesis"],0],
+ ["The esophageal phase of swallowing is:",["Voluntary","Involuntary","Conscious","Controlled by chewing"],1],
+ ["Primary peristalsis is responsible for:",["Gastric acid secretion","Moving the bolus down the esophagus","Relaxing the pylorus","Closing the UES permanently"],1],
+ ["Secondary peristalsis mainly helps to:",["Clear residual material","Initiate mastication","Prevent saliva secretion","Contract the pylorus"],0],
+ ["Dysphagia following a stroke may indicate impairment of which phase?",["Oral","Gastric","Intestinal","Colonic"],0],
+ ["Coughing and choking due to uncoordinated pharyngeal activity risks:",["Aspiration","Peptic ulcer","Portal hypertension","Gastric volvulus"],0],
+ ["Which structure pushes the bolus into the oropharynx?",["Tongue","LES","Pylorus","Diaphragm"],0],
+ ["Failure of LES relaxation with impaired esophageal peristalsis suggests:",["GERD","Achalasia","Boerhaave syndrome","Varices"],1],
+ ["The main abnormality in achalasia is:",["Failure of LES relaxation","Excessive LES relaxation","Increased gastric emptying","Failure of soft palate elevation"],0],
+ ["A classical treatment for achalasia is:",["Fundoplication","Heller myotomy","Gastrectomy","Whipple procedure"],1],
+ ["The resting pressure of the LES is approximately:",["1–5 mmHg","10–30 mmHg","40–60 mmHg","70–90 mmHg"],1],
+ ["Vagal inhibitory mediators responsible for LES relaxation include:",["ACh only","VIP and nitric oxide","Gastrin and histamine","Secretin and CCK"],1],
+ ["An antireflux operation for LES dysfunction is:",["Heller myotomy","Fundoplication","Esophagectomy","Billroth II"],1],
+ ["The pharyngeal phase helps protect the airway mainly through coordinated laryngeal elevation and:",["UES relaxation","Pyloric contraction","Gastric emptying","LES contraction"],0]
+ ];
+   const content=document.querySelector('.content');
+ document.getElementById('pageName').textContent='Clinical Question Bank';
+ let html='<div class="section-head"><h2>04. Clinical Question Bank</h2><small>50 MCQs · Esophagus & swallowing</small></div><form id="mcqForm">';
+ questions.forEach((q,i)=>{
+  html+='<article class="course" style="margin-bottom:14px"><div class="course-body"><h3>'+(i+1)+'. '+q[0]+'</h3>';
+  q[1].forEach((op,j)=>{
+   html+='<label style="display:block;margin:9px 0"><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(65+j)+'. '+op+'</label>';
+  });
+  html+='</div></article>';
+ });
+ html+='<button type="button" onclick="gradeQuiz()">Submit Answers</button> <button type="button" onclick="goTo(\\'GIT SURGERY\\')">Back to Course</button></form><p id="quizResult" style="font-weight:bold;margin-top:18px"></p>';
+ content.innerHTML=html;
+ window.currentQuestions=questions;
+}
+
+function gradeQuiz(){
+ const qs=window.currentQuestions||[];
+ let score=0, unanswered=0;
+ qs.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected) unanswered++;
+  else if(Number(selected.value)===q[2]) score++;
+ });
+ const result=document.getElementById('quizResult');
+ result.textContent='Your score: '+score+' / '+qs.length+' · Unanswered: '+unanswered;
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+  document.querySelectorAll('.nav').forEach(item=>{
  item.addEventListener('click',()=>{
   document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
   item.classList.add('active');
